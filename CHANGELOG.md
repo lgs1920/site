@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-22 — Refresh the site theme
+
+- Added a reusable modern theme with brighter, balanced page backgrounds in light and dark modes while preserving the existing animations and headers.
+- Branded default buttons and form controls across shared templates, the homepage, FAQ, backend restart, and page preview.
+- Set the English and French launch countdown to December 20, 2026 at noon in Paris time.
+
 ## 2026-11-02 — Restore the full homepage promise
 
 - Restored the original three-paragraph promise in English and French.

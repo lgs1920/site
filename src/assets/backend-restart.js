@@ -323,7 +323,7 @@ const createRecoveryDialog = (documentObject, page, labels, canRestart) => {
     const retryButton = documentObject.createElement('wa-button')
     retryButton.setAttribute('slot', 'footer')
     retryButton.setAttribute('appearance', canRestart ? 'outlined' : 'filled')
-    retryButton.setAttribute('variant', canRestart ? 'neutral' : 'brand')
+    retryButton.setAttribute('variant', 'brand')
     retryButton.dataset.backendRetryAction = ''
 
     const retryIcon = documentObject.createElement('wa-icon')

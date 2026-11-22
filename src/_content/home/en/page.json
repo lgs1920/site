@@ -359,7 +359,7 @@
           "label": "Open FAQ page",
           "href": "/faq",
           "appearance": "outlined",
-          "variant": "neutral",
+          "variant": "brand",
           "icon": {
             "name": "circle-question",
             "variant": "regular"

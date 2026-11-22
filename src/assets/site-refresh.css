@@ -1,0 +1,434 @@
+/* Shared visual theme for the public site. Existing media and route animations stay in site.css and hero-route.js. */
+
+html.wa-theme-lgs1920 {
+    --wa-border-radius-scale: 1.12;
+    --wa-panel-border-radius: var(--wa-border-radius-l);
+    --wa-form-control-border-radius: var(--wa-border-radius-l);
+    --wa-font-family-body: 'Open Sans', sans-serif;
+    --wa-font-family-heading: 'Noto Sans', sans-serif;
+    --wa-font-weight-heading: 800;
+    --wa-font-weight-action: 700;
+}
+
+body {
+    --site-backdrop-glow-a: var(--hero-glow-a);
+    --site-backdrop-glow-b: var(--hero-glow-b);
+    --site-backdrop-glow-c: var(--hero-glow-c);
+    --site-backdrop-grid: var(--grid-line-color);
+    --site-backdrop-wash-start: color-mix(in oklab, var(--page-bg) 94%, var(--wa-color-brand-95) 6%);
+    --site-backdrop-wash-end: color-mix(in oklab, var(--page-bg) 93%, var(--wa-color-blue-95) 7%);
+}
+
+html.wa-light[data-season-theme]:not(.wa-theme-default) body {
+    --site-backdrop-glow-a: color-mix(in oklab, var(--hero-glow-a) 90%, var(--wa-color-brand-60) 10%);
+    --site-backdrop-glow-b: color-mix(in oklab, var(--hero-glow-b) 90%, var(--wa-color-blue-60) 10%);
+    --site-backdrop-glow-c: color-mix(in oklab, var(--hero-glow-c) 90%, var(--wa-color-brand-60) 10%);
+}
+
+html.wa-dark[data-season-theme]:not(.wa-theme-default) body {
+    --site-backdrop-glow-a: color-mix(in oklab, var(--hero-glow-a) 90%, var(--wa-color-brand-60) 10%);
+    --site-backdrop-glow-b: color-mix(in oklab, var(--hero-glow-b) 88%, var(--wa-color-blue-60) 12%);
+    --site-backdrop-glow-c: color-mix(in oklab, var(--hero-glow-c) 92%, var(--wa-color-brand-60) 8%);
+    --site-backdrop-wash-start: color-mix(in oklab, var(--page-bg) 94%, var(--wa-color-brand-60) 6%);
+    --site-backdrop-wash-end: color-mix(in oklab, var(--page-bg) 93%, var(--wa-color-blue-60) 7%);
+}
+
+html.wa-light[data-season-theme] body,
+html.wa-dark[data-season-theme] body,
+html.wa-theme-default body {
+    background-color: var(--page-bg);
+    background-image:
+        radial-gradient(ellipse at 5% 0%, color-mix(in oklab, var(--site-backdrop-glow-a) 18%, transparent), transparent 24rem),
+        radial-gradient(ellipse at 5% 0%, var(--site-backdrop-glow-a), transparent 40rem),
+        radial-gradient(ellipse at 100% 12%, color-mix(in oklab, var(--site-backdrop-glow-b) 16%, transparent), transparent 28rem),
+        radial-gradient(ellipse at 100% 12%, var(--site-backdrop-glow-b), transparent 46rem),
+        radial-gradient(ellipse at 76% 100%, var(--site-backdrop-glow-c), transparent 50rem),
+        linear-gradient(
+            155deg,
+            var(--site-backdrop-wash-start) 0%,
+            var(--page-bg) 48%,
+            var(--site-backdrop-wash-end) 100%
+        );
+}
+
+html.wa-theme-default body {
+    --site-backdrop-glow-a: color-mix(in oklab, var(--wa-color-brand-60) 20%, transparent);
+    --site-backdrop-glow-b: color-mix(in oklab, var(--wa-color-blue-60) 14%, transparent);
+    --site-backdrop-glow-c: color-mix(in oklab, var(--wa-color-green-60) 10%, transparent);
+    --site-backdrop-grid: color-mix(in oklab, var(--wa-color-blue-60) 10%, transparent);
+}
+
+html.wa-theme-default.wa-dark body {
+    --site-backdrop-glow-a: color-mix(in oklab, var(--wa-color-brand-60) 23%, transparent);
+    --site-backdrop-glow-b: color-mix(in oklab, var(--wa-color-blue-60) 17%, transparent);
+    --site-backdrop-glow-c: color-mix(in oklab, var(--wa-color-green-60) 12%, transparent);
+}
+
+wa-page.site-layout {
+    --wa-panel-border-radius: var(--wa-border-radius-l);
+    --wa-panel-border-width: var(--wa-border-width-s);
+    --wa-form-control-border-radius: var(--wa-border-radius-l);
+}
+
+wa-input,
+wa-select,
+wa-textarea,
+wa-checkbox,
+wa-radio,
+wa-switch,
+wa-range {
+    --wa-form-control-background-color: color-mix(in oklab, var(--wa-color-surface-default) 94%, var(--wa-color-brand-fill-quiet) 6%);
+    --wa-form-control-border-color: color-mix(in oklab, var(--wa-color-neutral-border-normal) 64%, var(--wa-color-brand-border-normal) 36%);
+    --wa-form-control-border-radius: var(--wa-border-radius-l);
+    --wa-form-control-activated-color: var(--wa-color-brand-fill-loud);
+    --wa-color-focus: var(--wa-color-brand-60);
+}
+
+wa-input:hover,
+wa-select:hover,
+wa-textarea:hover,
+wa-checkbox:hover,
+wa-radio:hover,
+wa-switch:hover,
+wa-range:hover {
+    --wa-form-control-border-color: color-mix(in oklab, var(--wa-color-neutral-border-normal) 44%, var(--wa-color-brand-border-normal) 56%);
+}
+
+wa-input:focus-within,
+wa-select:focus-within,
+wa-textarea:focus-within,
+wa-checkbox:focus-within,
+wa-radio:focus-within,
+wa-switch:focus-within,
+wa-range:focus-within {
+    --wa-form-control-border-color: var(--wa-color-brand-border-loud);
+}
+
+wa-button::part(base) {
+    border-radius: var(--wa-border-radius-l);
+}
+
+wa-button[variant='brand'][appearance='outlined']::part(base) {
+    border-color: var(--wa-color-brand-border-normal);
+    color: var(--wa-color-brand-on-quiet);
+}
+
+wa-button[variant='brand'][appearance='outlined']:hover::part(base) {
+    background: var(--wa-color-brand-fill-quiet);
+}
+
+body::before {
+    background-image:
+        repeating-radial-gradient(
+            ellipse at 104% -4%,
+            transparent 0 4.4rem,
+            color-mix(in oklab, var(--site-backdrop-grid) 76%, transparent) 4.46rem 4.52rem,
+            transparent 4.58rem 6.4rem
+        ),
+        linear-gradient(var(--site-backdrop-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--site-backdrop-grid) 1px, transparent 1px);
+    background-size: auto, var(--wa-space-4xl) var(--wa-space-4xl), var(--wa-space-4xl) var(--wa-space-4xl);
+    opacity: 0.56;
+}
+
+wa-page.site-layout::part(header) {
+    padding: var(--wa-space-s) 0 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.topbar {
+    flex: 0 1 auto;
+    width: min(var(--shell-width), calc(100vw - var(--wa-space-2xl)));
+    min-height: var(--wa-space-4xl);
+    margin-inline: auto;
+    padding: var(--wa-space-2xs) var(--wa-space-s);
+    border: var(--wa-border-width-s) solid var(--header-stroke);
+    border-radius: var(--wa-border-radius-l);
+    background: var(--header-bg) !important;
+    box-shadow: var(--wa-shadow-m);
+}
+
+.brand-logo-image {
+    filter: drop-shadow(0 var(--wa-shadow-offset-y-s) var(--wa-shadow-blur-s) var(--wa-color-shadow));
+}
+
+.topbar-actions {
+    gap: var(--wa-space-2xs);
+}
+
+.site-social-header .site-social-link::part(base),
+.site-social-header .site-social-trigger::part(base) {
+    color: var(--header-ink);
+}
+
+.site-social-header .site-social-link:hover::part(base),
+.site-social-header .site-social-trigger:hover::part(base) {
+    color: var(--header-ink);
+}
+
+.icon-link-button::part(base),
+.theme-palette-trigger::part(base),
+.theme-trigger::part(base),
+.locale-trigger::part(base),
+.nav-toggle::part(base),
+.nav-fab::part(base) {
+    color: var(--header-ink);
+    border-radius: var(--wa-border-radius-l);
+}
+
+.icon-link-button:hover::part(base),
+.theme-palette-trigger:hover::part(base),
+.theme-trigger:hover::part(base),
+.locale-trigger:hover::part(base),
+.nav-toggle:hover::part(base),
+.nav-fab:hover::part(base) {
+    color: var(--header-ink);
+}
+
+.page-hero:not(.intro-hero) {
+    border: 0;
+    border-end-start-radius: var(--wa-border-radius-l);
+    border-end-end-radius: var(--wa-border-radius-l);
+    box-shadow: var(--wa-shadow-l);
+}
+
+.page-hero .hero-shell {
+    padding-inline: max(var(--site-inline-edge), var(--wa-space-xl));
+}
+
+.page-hero h1 {
+    font-weight: var(--wa-font-weight-heading);
+    letter-spacing: -0.04em;
+    line-height: 0.94;
+    text-wrap: balance;
+}
+
+.page-hero .hero-kicker {
+    width: fit-content;
+    padding: var(--wa-space-2xs) var(--wa-space-s);
+    border: var(--wa-border-width-s) solid var(--wa-color-brand-border-normal);
+    border-radius: var(--wa-border-radius-l);
+    color: var(--wa-color-brand-on-normal);
+    background: var(--wa-color-brand-fill-normal);
+    font-size: var(--wa-font-size-xs);
+    font-weight: var(--wa-font-weight-bold);
+    letter-spacing: 0.1em;
+}
+
+.content-section {
+    width: 100%;
+    max-width: var(--shell-width);
+    margin-inline: auto;
+    padding: var(--wa-space-5xl) min(var(--wa-space-xl), var(--site-inline-edge));
+}
+
+.section-heading {
+    gap: var(--wa-space-s);
+    margin-bottom: var(--wa-space-2xl);
+}
+
+.section-heading h2,
+.page-cta-card h2 {
+    font-size: clamp(var(--wa-font-size-2xl), 4vw, var(--wa-font-size-4xl));
+    font-weight: var(--wa-font-weight-heading);
+    letter-spacing: -0.035em;
+    line-height: 1;
+    text-wrap: balance;
+}
+
+.content-section .section-kicker,
+.page-cta-copy .section-kicker {
+    width: fit-content;
+    padding: var(--wa-space-2xs) var(--wa-space-s);
+    border: var(--wa-border-width-s) solid var(--wa-color-brand-border-normal);
+    border-radius: var(--wa-border-radius-l);
+    color: var(--wa-color-brand-on-quiet);
+    background: var(--wa-color-brand-fill-quiet);
+    font-size: var(--wa-font-size-xs);
+    font-weight: var(--wa-font-weight-bold);
+    letter-spacing: 0.1em;
+}
+
+.section-intro {
+    max-width: 64ch;
+    font-size: var(--wa-font-size-l);
+    line-height: var(--wa-line-height-expanded);
+}
+
+wa-card {
+    --wa-color-surface-default: var(--surface-soft);
+    --wa-color-surface-border: var(--panel-stroke);
+    --wa-panel-border-radius: var(--wa-border-radius-l);
+    --wa-panel-border-width: var(--wa-border-width-s);
+    --spacing: var(--wa-space-l);
+}
+
+wa-details {
+    --wa-panel-border-radius: var(--wa-border-radius-l);
+}
+
+wa-card.vision-card::part(body),
+wa-card.feature-card::part(body),
+wa-card.workflow-card::part(body),
+wa-card.page-cta-card::part(body),
+wa-card.registration-card::part(body),
+wa-card.contact-card::part(body) {
+    padding: var(--wa-space-l);
+}
+
+.hero-button::part(base),
+.cta-button::part(base) {
+    border-radius: var(--wa-border-radius-l);
+}
+
+.drawer-panel,
+.guide-aside-nav {
+    padding: var(--wa-space-l);
+    border-radius: var(--wa-border-radius-l);
+}
+
+.drawer-link,
+.changelog-inline-link,
+.changelog-pagination-page,
+.guide-aside-page-anchor {
+    border-radius: var(--wa-border-radius-l);
+}
+
+.drawer-link.is-current {
+    border-color: var(--wa-color-brand-border-normal);
+    color: var(--wa-color-brand-on-quiet);
+    background: var(--wa-color-brand-fill-quiet);
+}
+
+.drawer-link.is-current small {
+    color: var(--wa-color-brand-on-quiet);
+}
+
+.page-breadcrumb-shell {
+    width: fit-content;
+    max-width: calc(100% - (2 * var(--site-inline-edge)));
+    padding: var(--wa-space-xs) var(--wa-space-m);
+    border: var(--wa-border-width-s) solid var(--panel-stroke);
+    border-radius: var(--wa-border-radius-l);
+    background: var(--surface-soft);
+}
+
+.guide-content-body,
+.legal-doc,
+.changelog-doc {
+    max-width: 78ch;
+}
+
+.guide-page > h2,
+.guide-content-body > h2 {
+    font-size: clamp(var(--wa-font-size-2xl), 3.4vw, var(--wa-font-size-4xl));
+    font-weight: var(--wa-font-weight-heading);
+    letter-spacing: -0.035em;
+}
+
+.guide-page > h3,
+.guide-content-body > h3 {
+    font-weight: var(--wa-font-weight-heading);
+    letter-spacing: -0.02em;
+}
+
+.guide-page table,
+.guide-page blockquote,
+.legal-meta,
+.changelog-entry,
+.intro-indication {
+    border-radius: var(--wa-border-radius-l);
+}
+
+.home-promise-quote {
+    padding: var(--wa-space-l) var(--wa-space-xl);
+    border: var(--wa-border-width-s) solid var(--panel-stroke);
+    border-inline-start: var(--wa-border-width-l) solid var(--wa-color-brand-border-normal);
+    border-radius: var(--wa-border-radius-l);
+    background: var(--panel-bg);
+    box-shadow: var(--wa-shadow-s);
+}
+
+.home-promise-quote:hover {
+    box-shadow: var(--wa-shadow-m);
+}
+
+.home-promise-quote strong {
+    color: var(--wa-color-brand-on-quiet);
+}
+
+.page-cta {
+    width: min(100%, var(--shell-width));
+    margin-inline: auto;
+    padding: var(--wa-space-s) min(var(--wa-space-xl), var(--site-inline-edge)) 0;
+}
+
+.site-footer {
+    width: min(100%, var(--shell-width));
+    margin-inline: auto;
+    padding: var(--wa-space-3xl) var(--wa-space-xl) var(--wa-space-5xl);
+    border-block-start: var(--wa-border-width-s) solid var(--panel-stroke);
+}
+
+.site-footer a {
+    font-weight: var(--wa-font-weight-action);
+}
+
+@media (max-width: 820px) {
+    wa-page.site-layout::part(header) {
+        padding: 0 var(--wa-space-s);
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .topbar {
+        flex: 0 1 100%;
+        width: 100%;
+        min-height: var(--wa-space-3xl);
+        margin-top: var(--wa-space-xs);
+        padding-inline: var(--wa-space-xs);
+    }
+
+    .content-section {
+        padding-block: var(--wa-space-4xl);
+        padding-inline: var(--wa-space-l);
+    }
+
+    .page-hero .hero-shell {
+        padding-inline: var(--wa-space-l);
+    }
+
+    .site-footer {
+        padding-inline: var(--wa-space-l);
+    }
+
+    .page-cta {
+        padding-inline: var(--wa-space-l);
+    }
+}
+
+@media (max-width: 520px) {
+    .content-section {
+        padding-block: var(--wa-space-3xl);
+        padding-inline: var(--wa-space-m);
+    }
+
+    .section-heading {
+        margin-bottom: var(--wa-space-l);
+    }
+
+    .section-heading h2,
+    .page-cta-card h2 {
+        font-size: clamp(var(--wa-font-size-2xl), 10vw, var(--wa-font-size-4xl));
+    }
+
+    .home-promise-quote {
+        padding: var(--wa-space-l) var(--wa-space-m);
+    }
+
+    .site-footer,
+    .page-cta {
+        padding-inline: var(--wa-space-m);
+    }
+}
