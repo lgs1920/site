@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
-import {getProductionRedirectUrl} from '../eleventy.config.js'
+import {getProductionRedirectUrl, renderProductionRedirect} from '../eleventy.config.js'
 import config from './config.js'
 
 const COLORS = {
@@ -116,6 +116,25 @@ export const validateProductionRedirects = (buildOutput) => {
     return expectedRedirectCount
 }
 
+export const applyProductionRedirects = (buildOutput) => {
+    let redirectCount = 0
+
+    for (const relativePath of listHtmlFiles(buildOutput)) {
+        const pageUrl = pageUrlFromOutputPath(relativePath)
+        const redirectUrl = getProductionRedirectUrl(pageUrl)
+
+        if (!redirectUrl) {
+            continue
+        }
+
+        const locale = pageUrl === '/fr/' || pageUrl.startsWith('/fr/') ? 'fr' : 'en'
+        fs.writeFileSync(path.join(buildOutput, relativePath), renderProductionRedirect(redirectUrl, locale))
+        redirectCount += 1
+    }
+
+    return redirectCount
+}
+
 export class Deployment {
     constructor({ dryRun = false, platform, product, root }) {
         this.dryRun = dryRun
@@ -197,8 +216,16 @@ export class Deployment {
         }
 
         if (this.platform === 'production') {
-            const redirectCount = validateProductionRedirects(this.buildOutput)
+            const redirectCount = applyProductionRedirects(this.buildOutput)
+            console.log(`    > Applied ${COLORS.yellow}${redirectCount} production redirects after Vite${COLORS.reset}`)
+            validateProductionRedirects(this.buildOutput)
             console.log(`    > ${COLORS.green}Validated ${redirectCount} production redirects${COLORS.reset}`)
+            runCommand({
+                args:    ['scripts/build-search-index.mjs'],
+                command: 'node',
+                cwd:     this.root,
+                label:   'Production search index rebuild',
+            })
         }
 
         fs.cpSync(this.buildOutput, this.localReleasePath, { force: true, recursive: true })

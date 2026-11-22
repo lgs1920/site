@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-22 — Finalize production redirects after Vite
+
+- Applied and verified redirects to every non-registration route after Vite’s HTML post-processing.
+- Preserved the error pages and rebuilt the search index from the final production output.
+
 ## 2026-11-22 — Refresh the site theme
 
 - Added a reusable modern theme with brighter, balanced page backgrounds in light and dark modes while preserving the existing animations and headers.

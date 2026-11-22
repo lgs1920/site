@@ -78,7 +78,9 @@ const PRODUCTION_REDIRECT_EXEMPT_PATHS = new Set([
     '/fr/registration/studio/',
 ])
 export const getProductionRedirectUrl = (pageUrl) => {
-    const normalizedPageUrl = pageUrl.endsWith('/') ? pageUrl : `${pageUrl}/`
+    const normalizedPageUrl = pageUrl.endsWith('/') || pageUrl.endsWith('.html')
+        ? pageUrl
+        : `${pageUrl}/`
     if (PRODUCTION_REDIRECT_EXEMPT_PATHS.has(normalizedPageUrl)) {
         return null
     }
@@ -93,7 +95,7 @@ export const getProductionRedirectUrl = (pageUrl) => {
     return redirectUrl
 }
 
-const renderProductionRedirect = (redirectUrl, locale) => `<!doctype html>
+export const renderProductionRedirect = (redirectUrl, locale) => `<!doctype html>
 <html lang="${locale}">
 <head>
     <meta charset="utf-8">
