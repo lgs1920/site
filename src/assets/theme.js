@@ -31,25 +31,6 @@ const THEME_OPTIONS = ['light', 'dark', 'system']
 const SEASON_OPTIONS = ['spring', 'summer', 'fall', 'winter', 'winter-light', 'winter-dark']
 const GUIDE_ASIDE_PLACEMENTS = ['left', 'right']
 const BRAND_SHADES = ['95', '90', '80', '70', '60', '50', '40', '30', '20', '10', '05']
-const BRAND_SWATCHES = {
-    yellow:'var(--wa-color-yellow)',
-    orange:'var(--wa-color-orange)',
-    red:   'var(--wa-color-red)',
-    pink:  'var(--wa-color-pink)',
-    purple:'var(--wa-color-purple)',
-    blue:  'var(--wa-color-blue)',
-    green: 'var(--wa-color-green)',
-    brown: 'color-mix(in oklab, var(--wa-color-orange) 62%, var(--wa-color-red) 38%)',
-    gray:  'var(--wa-color-gray)',
-}
-const SEASON_SWATCHES = {
-    spring:'rgb(175, 218, 188)',
-    summer:'var(--wa-color-green-60)',
-    fall:  '#c56e12',
-    winter:'#dbeafe',
-    'winter-light':'var(--wa-color-surface-default)',
-    'winter-dark': 'var(--wa-color-neutral-20)',
-}
 const BROWN_BRAND_SCALE = {
     '--wa-color-brand':             'color-mix(in oklab, var(--wa-color-orange) 62%, var(--wa-color-red) 38%)',
     '--wa-color-brand-05':          'color-mix(in oklab, var(--wa-color-orange) 6%, black 94%)',
@@ -76,29 +57,6 @@ const LEGACY_ROOT_THEME_CLASSES = new Set(['wa-theme-premium'])
 const root = document.documentElement
 const media = window.matchMedia('(prefers-color-scheme: dark)')
 const heroViewport = window.matchMedia('(max-width: 767px)')
-const mobileDeviceViewport = window.matchMedia('(max-width: 767px)')
-const tabletDeviceViewport = window.matchMedia('(min-width: 768px) and (max-width: 1024px) and (pointer: coarse)')
-const systemDeviceQueries = [mobileDeviceViewport, tabletDeviceViewport]
-
-const resolveSystemDeviceIcon = () => {
-    const userAgent = navigator.userAgent || ''
-    const platform = navigator.platform || ''
-    const touchPoints = navigator.maxTouchPoints || 0
-    const isIpad = /iPad/i.test(userAgent) || (platform === 'MacIntel' && touchPoints > 1)
-    const isAndroidTablet = /Android/i.test(userAgent) && !/Mobile/i.test(userAgent)
-    const isTablet = isIpad || isAndroidTablet || /Tablet|PlayBook|Silk/i.test(userAgent)
-    const isMobile = /Mobi|iPhone|iPod|Windows Phone/i.test(userAgent) || /Android.*Mobile/i.test(userAgent)
-
-    if (isMobile || (mobileDeviceViewport.matches && touchPoints > 0)) {
-        return 'mobile-screen'
-    }
-
-    if (isTablet || tabletDeviceViewport.matches) {
-        return 'tablet-screen'
-    }
-
-    return 'desktop'
-}
 
 const resolveBrandColor = (brandColor = null) => {
     const fallbackColor = localStorage.getItem(BRAND_COLOR_STORAGE_KEY) || DEFAULT_BRAND_COLOR
@@ -150,22 +108,6 @@ const normalizeDocumentThemeClasses = (target = root) => {
     }
 }
 
-const syncSystemThemeIcons = () => {
-    const iconName = resolveSystemDeviceIcon()
-
-    document.querySelectorAll('[data-system-theme-icon]').forEach((icon) => {
-        icon.name = iconName
-    })
-}
-
-const syncThemeIcons = (theme) => {
-    syncSystemThemeIcons()
-
-    document.querySelectorAll('[data-theme-icon]').forEach((icon) => {
-        icon.hidden = icon.dataset.themeIcon !== theme
-    })
-}
-
 const syncThemeOptions = (theme) => {
     document.querySelectorAll('[data-theme-option]').forEach((item) => {
         item.toggleAttribute('selected', item.getAttribute('value') === theme)
@@ -186,25 +128,6 @@ const syncSeasonOptions = (season, themeMode) => {
 const syncBrandOptions = (brandColor) => {
     document.querySelectorAll('[data-brand-option]').forEach((item) => {
         item.toggleAttribute('selected', item.getAttribute('value') === brandColor)
-    })
-}
-
-const syncBrandSwatches = (brandColor) => {
-    const swatchColor = BRAND_SWATCHES[brandColor] || BRAND_SWATCHES[DEFAULT_BRAND_COLOR]
-
-    document.querySelectorAll('[data-brand-swatch]').forEach((swatch) => {
-        swatch.style.setProperty('--swatch-color', swatchColor)
-    })
-}
-
-const syncSeasonSwatches = (season, themeMode) => {
-    const seasonSwatch = SEASON_SWATCHES[season] || SEASON_SWATCHES[DEFAULT_SEASON]
-    const swatchColor = typeof seasonSwatch === 'object'
-        ? seasonSwatch[themeMode] || seasonSwatch.light
-        : seasonSwatch
-
-    document.querySelectorAll('[data-season-swatch]').forEach((swatch) => {
-        swatch.style.setProperty('--swatch-color', swatchColor)
     })
 }
 
@@ -256,6 +179,12 @@ const resolveStandardThemeMode = (seasonTheme) => {
     return null
 }
 
+/**
+ * Applies the selected display mode, seasonal palette, and brand color.
+ * @param {string} themeMode Selected light, dark, or system mode.
+ * @param {string} seasonTheme Selected seasonal palette.
+ * @param {string|null} [brandColor] Selected brand color.
+ */
 const applyTheme = (themeMode, seasonTheme, brandColor = null) => {
     const resolvedTheme = resolveTheme(themeMode)
     const resolvedSeason = resolveSeasonTheme(seasonTheme)
@@ -285,12 +214,64 @@ const applyTheme = (themeMode, seasonTheme, brandColor = null) => {
     root.dataset.themeSelection = resolvedTheme
     root.dataset.seasonTheme = resolvedSeason
     root.dataset.brandColor = resolvedBrandColor
-    syncThemeIcons(resolvedTheme)
     syncThemeOptions(resolvedTheme)
     syncSeasonOptions(resolvedSeason, effectiveMode)
     syncBrandOptions(resolvedBrandColor)
-    syncBrandSwatches(resolvedBrandColor)
-    syncSeasonSwatches(resolvedSeason, effectiveMode)
+}
+
+/**
+ * Applies the brand, seasonal theme, or mode selected from the combined menu.
+ * @param {CustomEvent} event Selection emitted by a Web Awesome dropdown.
+ */
+const handleThemeSettingsSelection = (event) => {
+    const item = event.detail.item
+    const value = item?.getAttribute('value') || item?.value
+    const group = item?.getAttribute('data-theme-group')
+
+    if (!value || !group) {
+        return
+    }
+
+    const brandColor = resolveBrandColor(root.dataset.brandColor)
+    const theme = resolveTheme(root.dataset.themeSelection || getInitialTheme())
+    const seasonTheme = resolveSeasonTheme(root.dataset.seasonTheme || getInitialSeasonTheme())
+
+    if (group === 'mode') {
+        const nextTheme = resolveTheme(value)
+        const nextSeasonTheme = STANDARD_SEASONS.has(seasonTheme)
+            ? (nextTheme === 'dark' ? 'winter-dark' : 'winter-light')
+            : seasonTheme
+
+        localStorage.setItem(THEME_STORAGE_KEY, nextTheme)
+        localStorage.setItem(SEASON_STORAGE_KEY, nextSeasonTheme)
+        applyTheme(nextTheme, nextSeasonTheme, brandColor)
+        return
+    }
+
+    if (group === 'brand') {
+        const resolvedBrandColor = resolveBrandColor(value)
+
+        localStorage.setItem(BRAND_COLOR_STORAGE_KEY, resolvedBrandColor)
+        applyTheme(theme, seasonTheme, resolvedBrandColor)
+        return
+    }
+
+    if (group === 'season') {
+        const resolvedSeasonTheme = resolveSeasonTheme(value)
+        const standardThemeMode = resolveStandardThemeMode(resolvedSeasonTheme)
+        const nextTheme = standardThemeMode || theme
+
+        localStorage.setItem(SEASON_STORAGE_KEY, resolvedSeasonTheme)
+        localStorage.setItem(THEME_STORAGE_KEY, nextTheme)
+        applyTheme(nextTheme, resolvedSeasonTheme, brandColor)
+    }
+}
+
+/** Connects every rendered theme settings menu to the preference handler. */
+const setupThemeSettingsMenu = () => {
+    document.querySelectorAll('[data-theme-settings-dropdown]').forEach((dropdown) => {
+        dropdown.addEventListener('wa-select', handleThemeSettingsSelection)
+    })
 }
 
 const getInitialTheme = () => {
@@ -966,58 +947,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     applyTheme(initialTheme, initialSeasonTheme, initialBrandColor)
 
-    const dropdown = document.querySelector('[data-theme-dropdown]')
-    dropdown?.addEventListener('wa-select', (event) => {
-        const theme = resolveTheme(event.detail.item?.getAttribute('value') || event.detail.item?.value)
-
-        if (!theme) {
-            return
-        }
-
-        const brandColor = resolveBrandColor(root.dataset.brandColor)
-        const seasonTheme = resolveSeasonTheme(root.dataset.seasonTheme || getInitialSeasonTheme())
-        const nextSeasonTheme = STANDARD_SEASONS.has(seasonTheme)
-            ? (theme === 'dark' ? 'winter-dark' : 'winter-light')
-            : seasonTheme
-
-        localStorage.setItem(THEME_STORAGE_KEY, theme)
-        localStorage.setItem(SEASON_STORAGE_KEY, nextSeasonTheme)
-        applyTheme(theme, nextSeasonTheme, brandColor)
-    })
-
-    document.querySelectorAll('[data-theme-palette-dropdown]').forEach((themePaletteDropdown) => {
-        themePaletteDropdown.addEventListener('wa-select', (event) => {
-            const item = event.detail.item
-            const value = item?.getAttribute('value') || item?.value
-            const group = item?.getAttribute('data-theme-group')
-
-            if (!value || !group) {
-                return
-            }
-
-            const brandColor = resolveBrandColor(root.dataset.brandColor)
-            const theme = resolveTheme(root.dataset.themeSelection || getInitialTheme())
-            const seasonTheme = resolveSeasonTheme(root.dataset.seasonTheme || getInitialSeasonTheme())
-
-            if (group === 'brand') {
-                const resolvedBrandColor = resolveBrandColor(value)
-
-                localStorage.setItem(BRAND_COLOR_STORAGE_KEY, resolvedBrandColor)
-                applyTheme(theme, seasonTheme, resolvedBrandColor)
-                return
-            }
-
-            if (group === 'season') {
-                const resolvedSeasonTheme = resolveSeasonTheme(value)
-                const standardThemeMode = resolveStandardThemeMode(resolvedSeasonTheme)
-                const nextTheme = standardThemeMode || theme
-
-                localStorage.setItem(SEASON_STORAGE_KEY, resolvedSeasonTheme)
-                localStorage.setItem(THEME_STORAGE_KEY, nextTheme)
-                applyTheme(nextTheme, resolvedSeasonTheme, brandColor)
-            }
-        })
-    })
+    setupThemeSettingsMenu()
 
     setupHeroMedia()
     setupBannerMediaNavigation()
@@ -1034,18 +964,4 @@ media.addEventListener('change', () => {
     if (theme === 'system') {
         applyTheme('system', seasonTheme, resolveBrandColor(root.dataset.brandColor))
     }
-})
-
-systemDeviceQueries.forEach((query) => {
-    query.addEventListener('change', () => {
-        const theme = resolveTheme(root.dataset.themeSelection || getInitialTheme())
-        const seasonTheme = resolveSeasonTheme(root.dataset.seasonTheme || getInitialSeasonTheme())
-
-        if (theme === 'system') {
-            applyTheme('system', seasonTheme, resolveBrandColor(root.dataset.brandColor))
-            return
-        }
-
-        syncSystemThemeIcons()
-    })
 })

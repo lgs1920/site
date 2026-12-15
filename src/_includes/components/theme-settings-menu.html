@@ -1,0 +1,41 @@
+<wa-dropdown class="theme-settings-menu" placement="bottom-end" data-theme-settings-dropdown>
+    <wa-button id="{{ theme_settings_trigger_id }}" slot="trigger" class="theme-settings-trigger" appearance="plain" size="small" aria-label="{{ labels.chooseThemeSettings }}">
+        <wa-icon variant="regular" name="palette" aria-hidden="true"></wa-icon>
+    </wa-button>
+
+    <h3 data-theme-heading="brand">{{ labels.brandColor }}</h3>
+    {% for option in site.brandOptions %}
+        <wa-dropdown-item value="{{ option.value }}" data-brand-option="{{ option.value }}" data-theme-group="brand">
+            <span class="theme-option">
+                <span class="brand-color-swatch" style="--swatch-color: {{ option.swatch }}"></span>
+                <span>{{ option.label }}</span>
+            </span>
+        </wa-dropdown-item>
+    {% endfor %}
+
+    <wa-divider class="theme-settings-column-divider" orientation="vertical" data-theme-divider="columns-vertical"></wa-divider>
+    <wa-divider class="theme-settings-column-divider-mobile" data-theme-divider="columns-horizontal"></wa-divider>
+
+    <h3 data-theme-heading="season">{{ labels.seasonTheme }}</h3>
+    {% for option in site.seasonOptions %}
+        <wa-dropdown-item value="{{ option.value }}" data-season-option="{{ option.value }}" data-theme-group="season">
+            <span class="theme-option">
+                <span class="theme-color-swatch" style="--swatch-color: {{ option.swatch }}"></span>
+                <span>{{ option.label }}</span>
+            </span>
+        </wa-dropdown-item>
+    {% endfor %}
+
+    <wa-divider class="theme-settings-section-divider" data-theme-divider="mode"></wa-divider>
+
+    <h3 data-theme-heading="mode">{{ labels.themeMode }}</h3>
+    {% for option in site.modeOptions %}
+        <wa-dropdown-item value="{{ option.value }}" data-theme-option="{{ option.value }}" data-theme-group="mode">
+            <span class="theme-option">
+                <wa-icon variant="regular" name="{{ option.icon }}"></wa-icon>
+                <span>{{ option.label }}</span>
+            </span>
+        </wa-dropdown-item>
+    {% endfor %}
+</wa-dropdown>
+<wa-tooltip class="control-tooltip theme-settings-tooltip" for="{{ theme_settings_trigger_id }}" placement="bottom">{{ labels.chooseThemeSettings }}</wa-tooltip>

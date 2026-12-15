@@ -122,37 +122,7 @@ layout: layouts/base.html
             <wa-tooltip class="control-tooltip" for="header-contact-link" placement="bottom">{{ labels.contact }}</wa-tooltip>
 
             <div class="theme-controls">
-                <wa-dropdown class="theme-palette-menu" placement="bottom-end" data-theme-palette-dropdown>
-                    <wa-button id="theme-palette-trigger" slot="trigger" class="theme-palette-trigger" appearance="plain" size="small" aria-label="{{ labels.chooseBrandAndSeason }}">
-                        <span class="theme-palette-trigger-swatches">
-                            <span class="brand-color-swatch" data-brand-swatch style="--swatch-color: var(--wa-color-yellow)"></span>
-                            <span class="theme-color-swatch" data-season-swatch style="--swatch-color: var(--wa-color-green-60)"></span>
-                        </span>
-                    </wa-button>
-
-                    <h3>{{ labels.brandColor }}</h3>
-                    {% for option in site.brandOptions %}
-                        <wa-dropdown-item value="{{ option.value }}" data-brand-option="{{ option.value }}" data-theme-group="brand">
-                            <span class="theme-option">
-                                <span class="brand-color-swatch" style="--swatch-color: {{ option.swatch }}"></span>
-                                <span>{{ option.label }}</span>
-                            </span>
-                        </wa-dropdown-item>
-                    {% endfor %}
-
-                    <wa-divider></wa-divider>
-
-                    <h3>{{ labels.seasonTheme }}</h3>
-                    {% for option in site.seasonOptions %}
-                        <wa-dropdown-item value="{{ option.value }}" data-season-option="{{ option.value }}" data-theme-group="season">
-                            <span class="theme-option">
-                                <span class="theme-color-swatch" style="--swatch-color: {{ option.swatch }}"></span>
-                                <span>{{ option.label }}</span>
-                            </span>
-                        </wa-dropdown-item>
-                    {% endfor %}
-                </wa-dropdown>
-                <wa-tooltip class="control-tooltip" for="theme-palette-trigger" placement="bottom">{{ labels.chooseBrandAndSeason }}</wa-tooltip>
+                {% include "components/theme-settings-menu.html", theme_settings_trigger_id: "theme-settings-trigger" %}
 
                 {% for link in chrome_header_links %}
                     {% if link.icon == 'github' %}
@@ -162,24 +132,6 @@ layout: layouts/base.html
                         <wa-tooltip class="control-tooltip" for="header-link-github" placement="bottom">{{ link.label }}</wa-tooltip>
                     {% endif %}
                 {% endfor %}
-
-                <wa-dropdown class="theme-menu" placement="bottom-end" data-theme-dropdown>
-                    <wa-button id="theme-trigger" slot="trigger" class="theme-trigger" appearance="plain" size="small" aria-label="{{ labels.toggleColorModeMenu }}">
-                        <wa-icon data-theme-icon="light" variant="regular" name="sun-bright" hidden></wa-icon>
-                        <wa-icon data-theme-icon="dark" variant="regular" name="moon-stars" hidden></wa-icon>
-                        <wa-icon data-theme-icon="system" data-system-theme-icon variant="regular" name="desktop" hidden></wa-icon>
-                    </wa-button>
-
-                    {% for option in site.modeOptions %}
-                        <wa-dropdown-item value="{{ option.value }}" data-theme-option="{{ option.value }}">
-                            <span class="theme-option">
-                                <wa-icon variant="regular" name="{{ option.icon }}"></wa-icon>
-                                <span>{{ option.label }}</span>
-                            </span>
-                        </wa-dropdown-item>
-                    {% endfor %}
-                </wa-dropdown>
-                <wa-tooltip class="control-tooltip" for="theme-trigger" placement="bottom">{{ labels.chooseColorMode }}</wa-tooltip>
             </div>
 
             <wa-button id="page-nav-toggle-mobile" class="nav-toggle nav-toggle-mobile" data-page-nav-toggle data-page-nav-toggle-mobile data-toggle-nav appearance="plain" aria-label="{{ labels.openNavigation }}" aria-controls="site-navigation">
@@ -408,37 +360,7 @@ layout: layouts/base.html
             {% endfor %}
             <div class="registration-hero-locale">
                 {% include "components/social-links.html", social_instance: "registration-hero", social_class: "site-social-registration-hero", social_compact: true %}
-                <wa-dropdown class="theme-palette-menu registration-hero-theme-palette" placement="bottom-end" data-theme-palette-dropdown>
-                    <wa-button id="registration-hero-theme-palette-trigger" slot="trigger" class="theme-palette-trigger" appearance="plain" size="small" aria-label="{{ labels.chooseBrandAndSeason }}">
-                        <span class="theme-palette-trigger-swatches">
-                            <span class="brand-color-swatch" data-brand-swatch style="--swatch-color: var(--wa-color-yellow)"></span>
-                            <span class="theme-color-swatch" data-season-swatch style="--swatch-color: var(--wa-color-green-60)"></span>
-                        </span>
-                    </wa-button>
-
-                    <h3>{{ labels.brandColor }}</h3>
-                    {% for option in site.brandOptions %}
-                        <wa-dropdown-item value="{{ option.value }}" data-brand-option="{{ option.value }}" data-theme-group="brand">
-                            <span class="theme-option">
-                                <span class="brand-color-swatch" style="--swatch-color: {{ option.swatch }}"></span>
-                                <span>{{ option.label }}</span>
-                            </span>
-                        </wa-dropdown-item>
-                    {% endfor %}
-
-                    <wa-divider></wa-divider>
-
-                    <h3>{{ labels.seasonTheme }}</h3>
-                    {% for option in site.seasonOptions %}
-                        <wa-dropdown-item value="{{ option.value }}" data-season-option="{{ option.value }}" data-theme-group="season">
-                            <span class="theme-option">
-                                <span class="theme-color-swatch" style="--swatch-color: {{ option.swatch }}"></span>
-                                <span>{{ option.label }}</span>
-                            </span>
-                        </wa-dropdown-item>
-                    {% endfor %}
-                </wa-dropdown>
-                <wa-tooltip class="control-tooltip" for="registration-hero-theme-palette-trigger" placement="bottom">{{ labels.chooseBrandAndSeason }}</wa-tooltip>
+                {% include "components/theme-settings-menu.html", theme_settings_trigger_id: "registration-hero-theme-settings-trigger" %}
 
                 <wa-dropdown class="locale-dropdown" placement="bottom-end">
                     <wa-button id="hero-locale-trigger" slot="trigger" class="locale-trigger" appearance="plain" size="small" aria-label="{{ labels.chooseLanguage }}">

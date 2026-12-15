@@ -11,63 +11,68 @@ html.wa-theme-lgs1920 {
 }
 
 body {
-    --site-backdrop-glow-a: var(--hero-glow-a);
-    --site-backdrop-glow-b: var(--hero-glow-b);
-    --site-backdrop-glow-c: var(--hero-glow-c);
-    --site-backdrop-grid: var(--grid-line-color);
-    --site-backdrop-wash-start: color-mix(in oklab, var(--page-bg) 94%, var(--wa-color-brand-95) 6%);
-    --site-backdrop-wash-end: color-mix(in oklab, var(--page-bg) 93%, var(--wa-color-blue-95) 7%);
+    background-color: var(--wa-color-surface-lowered);
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
 }
 
-html.wa-light[data-season-theme]:not(.wa-theme-default) body {
-    --site-backdrop-glow-a: color-mix(in oklab, var(--hero-glow-a) 90%, var(--wa-color-brand-60) 10%);
-    --site-backdrop-glow-b: color-mix(in oklab, var(--hero-glow-b) 90%, var(--wa-color-blue-60) 10%);
-    --site-backdrop-glow-c: color-mix(in oklab, var(--hero-glow-c) 90%, var(--wa-color-brand-60) 10%);
+html.wa-light body {
+    --site-backdrop-glow-a: color-mix(in srgb, var(--wa-color-orange-95) 60%, transparent);
+    --site-backdrop-glow-b: color-mix(in srgb, var(--wa-color-green-95) 60%, transparent);
+    --site-backdrop-glow-c: color-mix(in srgb, var(--wa-color-cyan-95) 45%, transparent);
 }
 
-html.wa-dark[data-season-theme]:not(.wa-theme-default) body {
-    --site-backdrop-glow-a: color-mix(in oklab, var(--hero-glow-a) 90%, var(--wa-color-brand-60) 10%);
-    --site-backdrop-glow-b: color-mix(in oklab, var(--hero-glow-b) 88%, var(--wa-color-blue-60) 12%);
-    --site-backdrop-glow-c: color-mix(in oklab, var(--hero-glow-c) 92%, var(--wa-color-brand-60) 8%);
-    --site-backdrop-wash-start: color-mix(in oklab, var(--page-bg) 94%, var(--wa-color-brand-60) 6%);
-    --site-backdrop-wash-end: color-mix(in oklab, var(--page-bg) 93%, var(--wa-color-blue-60) 7%);
+html.wa-dark body {
+    --site-backdrop-glow-a: color-mix(in srgb, var(--wa-color-brand-fill-loud) 16%, transparent);
+    --site-backdrop-glow-b: color-mix(in srgb, var(--wa-color-brand-fill-loud) 10%, transparent);
+    --site-backdrop-glow-c: transparent;
 }
 
-html.wa-light[data-season-theme] body,
-html.wa-dark[data-season-theme] body,
-html.wa-theme-default body {
-    background-color: var(--page-bg);
+body {
     background-image:
-        radial-gradient(ellipse at 5% 0%, color-mix(in oklab, var(--site-backdrop-glow-a) 18%, transparent), transparent 24rem),
-        radial-gradient(ellipse at 5% 0%, var(--site-backdrop-glow-a), transparent 40rem),
-        radial-gradient(ellipse at 100% 12%, color-mix(in oklab, var(--site-backdrop-glow-b) 16%, transparent), transparent 28rem),
-        radial-gradient(ellipse at 100% 12%, var(--site-backdrop-glow-b), transparent 46rem),
-        radial-gradient(ellipse at 76% 100%, var(--site-backdrop-glow-c), transparent 50rem),
-        linear-gradient(
-            155deg,
-            var(--site-backdrop-wash-start) 0%,
-            var(--page-bg) 48%,
-            var(--site-backdrop-wash-end) 100%
-        );
-}
-
-html.wa-theme-default body {
-    --site-backdrop-glow-a: color-mix(in oklab, var(--wa-color-brand-60) 20%, transparent);
-    --site-backdrop-glow-b: color-mix(in oklab, var(--wa-color-blue-60) 14%, transparent);
-    --site-backdrop-glow-c: color-mix(in oklab, var(--wa-color-green-60) 10%, transparent);
-    --site-backdrop-grid: color-mix(in oklab, var(--wa-color-blue-60) 10%, transparent);
-}
-
-html.wa-theme-default.wa-dark body {
-    --site-backdrop-glow-a: color-mix(in oklab, var(--wa-color-brand-60) 23%, transparent);
-    --site-backdrop-glow-b: color-mix(in oklab, var(--wa-color-blue-60) 17%, transparent);
-    --site-backdrop-glow-c: color-mix(in oklab, var(--wa-color-green-60) 12%, transparent);
+        radial-gradient(ellipse at 4% 8%, var(--site-backdrop-glow-a) 0%, transparent 30%),
+        radial-gradient(ellipse at 96% 10%, var(--site-backdrop-glow-b) 0%, transparent 24%),
+        radial-gradient(ellipse at 80% 64%, var(--site-backdrop-glow-c) 0%, transparent 28%);
 }
 
 wa-page.site-layout {
     --wa-panel-border-radius: var(--wa-border-radius-l);
     --wa-panel-border-width: var(--wa-border-width-s);
     --wa-form-control-border-radius: var(--wa-border-radius-l);
+}
+
+wa-dropdown,
+wa-popup {
+    --site-popup-bg: color-mix(in oklab, var(--wa-color-brand) 16%, var(--wa-color-surface-raised));
+}
+
+wa-dropdown::part(menu),
+.site-social-popup-panel {
+    border-color: color-mix(in oklab, var(--wa-color-surface-border) 72%, var(--wa-color-brand-border-normal) 28%);
+    border-radius: var(--wa-border-radius-l);
+    background-color: var(--site-popup-bg);
+    box-shadow: var(--wa-shadow-m), 0 0 0 var(--wa-border-width-s) color-mix(in oklab, var(--wa-color-brand-60) 9%, transparent);
+}
+
+wa-dropdown::part(menu) {
+    color: var(--page-ink);
+}
+
+wa-popup {
+    --arrow-color: var(--site-popup-bg);
+    --popup-border-width: var(--wa-border-width-s);
+}
+
+wa-popup::part(popup) {
+    border-radius: var(--wa-border-radius-l);
+    color: var(--page-ink);
+    background-color: var(--site-popup-bg);
+}
+
+wa-popup::part(arrow) {
+    border: var(--wa-border-style) var(--wa-border-width-s) var(--wa-color-brand-border-normal);
 }
 
 wa-input,
@@ -138,14 +143,16 @@ wa-page.site-layout::part(header) {
 }
 
 .topbar {
+    --topbar-brand-tint: color-mix(in oklab, var(--wa-color-brand) 16%, transparent);
+
     flex: 0 1 auto;
     width: min(var(--shell-width), calc(100vw - var(--wa-space-2xl)));
     min-height: var(--wa-space-4xl);
     margin-inline: auto;
     padding: var(--wa-space-2xs) var(--wa-space-s);
-    border: var(--wa-border-width-s) solid var(--header-stroke);
+    border: var(--wa-border-width-s) solid color-mix(in oklab, var(--wa-color-brand) 44%, var(--header-stroke));
     border-radius: var(--wa-border-radius-l);
-    background: var(--header-bg) !important;
+    background: linear-gradient(var(--topbar-brand-tint), var(--topbar-brand-tint)), var(--header-bg);
     box-shadow: var(--wa-shadow-m);
 }
 
@@ -155,6 +162,10 @@ wa-page.site-layout::part(header) {
 
 .topbar-actions {
     gap: var(--wa-space-2xs);
+}
+
+.topbar wa-button > wa-icon {
+    color: color-mix(in oklab, var(--wa-color-text-link) 75%, var(--wa-color-brand));
 }
 
 .site-social-header .site-social-link::part(base),
@@ -168,8 +179,7 @@ wa-page.site-layout::part(header) {
 }
 
 .icon-link-button::part(base),
-.theme-palette-trigger::part(base),
-.theme-trigger::part(base),
+.theme-settings-trigger::part(base),
 .locale-trigger::part(base),
 .nav-toggle::part(base),
 .nav-fab::part(base) {
@@ -178,8 +188,7 @@ wa-page.site-layout::part(header) {
 }
 
 .icon-link-button:hover::part(base),
-.theme-palette-trigger:hover::part(base),
-.theme-trigger:hover::part(base),
+.theme-settings-trigger:hover::part(base),
 .locale-trigger:hover::part(base),
 .nav-toggle:hover::part(base),
 .nav-fab:hover::part(base) {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — Refine theme settings and reschedule Studio launch
+
+- Combined brand color, seasonal theme, and light/dark mode controls in a responsive palette menu with branded popup surfaces.
+- Updated page backgrounds to follow Freer Wizzlie’s brighter light mode and darker dark mode while preserving seasonal accents.
+- Moved the English and French Studio launch countdown to January 15, 2027 at noon in Paris time.
+
 ## 2026-11-22 — Finalize production redirects after Vite
 
 - Applied and verified redirects to every non-registration route after Vite’s HTML post-processing.
