@@ -109,16 +109,17 @@ wa-range:focus-within {
     --wa-form-control-border-color: var(--wa-color-brand-border-loud);
 }
 
-wa-button::part(base) {
-    border-radius: var(--wa-border-radius-l);
+wa-button::part(button) {
+    border-radius: var(--wa-border-radius-s);
+    transition: background-color var(--wa-transition-normal) var(--wa-transition-easing), border-color var(--wa-transition-normal) var(--wa-transition-easing), box-shadow var(--wa-transition-normal) var(--wa-transition-easing), color var(--wa-transition-normal) var(--wa-transition-easing);
 }
 
-wa-button[variant='brand'][appearance='outlined']::part(base) {
+wa-button[variant='brand'][appearance='outlined']::part(button) {
     border-color: var(--wa-color-brand-border-normal);
     color: var(--wa-color-brand-on-quiet);
 }
 
-wa-button[variant='brand'][appearance='outlined']:hover::part(base) {
+wa-button[variant='brand'][appearance='outlined']:hover::part(button) {
     background: var(--wa-color-brand-fill-quiet);
 }
 
@@ -168,31 +169,37 @@ wa-page.site-layout::part(header) {
     color: color-mix(in oklab, var(--wa-color-text-link) 75%, var(--wa-color-brand));
 }
 
-.site-social-header .site-social-link::part(base),
-.site-social-header .site-social-trigger::part(base) {
+.site-social-header .site-social-link::part(button),
+.site-social-header .site-social-trigger::part(button) {
     color: var(--header-ink);
 }
 
-.site-social-header .site-social-link:hover::part(base),
-.site-social-header .site-social-trigger:hover::part(base) {
+.site-social-header .site-social-link:hover::part(button),
+.site-social-header .site-social-trigger:hover::part(button) {
     color: var(--header-ink);
 }
 
-.icon-link-button::part(base),
-.theme-settings-trigger::part(base),
-.locale-trigger::part(base),
-.nav-toggle::part(base),
-.nav-fab::part(base) {
+.icon-link-button::part(button),
+.theme-settings-trigger::part(button),
+.locale-trigger::part(button),
+.nav-toggle::part(button),
+.nav-fab::part(button) {
     color: var(--header-ink);
-    border-radius: var(--wa-border-radius-l);
+    border-radius: var(--wa-border-radius-s);
 }
 
-.icon-link-button:hover::part(base),
-.theme-settings-trigger:hover::part(base),
-.locale-trigger:hover::part(base),
-.nav-toggle:hover::part(base),
-.nav-fab:hover::part(base) {
+.icon-link-button:hover::part(button),
+.theme-settings-trigger:hover::part(button),
+.locale-trigger:hover::part(button),
+.nav-toggle:hover::part(button),
+.nav-fab:hover::part(button),
+.icon-link-button:focus-visible::part(button),
+.theme-settings-trigger:focus-visible::part(button),
+.locale-trigger:focus-visible::part(button),
+.nav-toggle:focus-visible::part(button),
+.nav-fab:focus-visible::part(button) {
     color: var(--header-ink);
+    background-color: var(--wa-color-brand-fill-quiet);
 }
 
 .page-hero:not(.intro-hero) {
@@ -286,9 +293,9 @@ wa-card.contact-card::part(body) {
     padding: var(--wa-space-l);
 }
 
-.hero-button::part(base),
-.cta-button::part(base) {
-    border-radius: var(--wa-border-radius-l);
+.hero-button::part(button),
+.cta-button::part(button) {
+    border-radius: var(--wa-border-radius-s);
 }
 
 .drawer-panel,
@@ -440,4 +447,178 @@ wa-card.contact-card::part(body) {
     .page-cta {
         padding-inline: var(--wa-space-m);
     }
+}
+
+body {
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+}
+
+.topbar {
+    transition: border-color var(--wa-transition-normal) var(--wa-transition-easing), box-shadow var(--wa-transition-normal) var(--wa-transition-easing);
+}
+
+.section-heading::after {
+    width: var(--wa-space-3xl);
+    height: var(--wa-border-width-m);
+    border-radius: var(--wa-border-radius-pill);
+    background: var(--wa-color-brand-fill-loud);
+    content: '';
+}
+
+wa-card {
+    transition: transform var(--wa-transition-normal) var(--wa-transition-easing), border-color var(--wa-transition-normal) var(--wa-transition-easing), background var(--wa-transition-normal) var(--wa-transition-easing), box-shadow var(--wa-transition-normal) var(--wa-transition-easing);
+}
+
+.card-heading wa-icon {
+    display: grid;
+    width: var(--wa-space-3xl);
+    height: var(--wa-space-3xl);
+    padding: var(--wa-space-xs);
+    place-items: center;
+    border-radius: var(--wa-border-radius-l);
+    color: var(--wa-color-brand-on-quiet);
+    background-color: var(--wa-color-brand-fill-quiet);
+}
+
+.drawer-link,
+.changelog-inline-link,
+.changelog-pagination-page,
+.guide-aside-page-anchor {
+    transition: transform var(--wa-transition-normal) var(--wa-transition-easing), border-color var(--wa-transition-normal) var(--wa-transition-easing), background-color var(--wa-transition-normal) var(--wa-transition-easing), color var(--wa-transition-normal) var(--wa-transition-easing);
+}
+
+wa-button::part(button):focus-visible,
+.drawer-link:focus-visible,
+.site-footer a:focus-visible,
+.page-breadcrumb-shell a:focus-visible,
+.changelog-inline-link:focus-visible,
+.changelog-pagination-page:focus-visible,
+.guide-aside-page-anchor:focus-visible {
+    outline: var(--wa-focus-ring);
+    outline-offset: var(--wa-space-3xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .topbar,
+    wa-button::part(button),
+    wa-card,
+    .drawer-link,
+    .changelog-inline-link,
+    .changelog-pagination-page,
+    .guide-aside-page-anchor {
+        transition: none;
+    }
+}
+
+/* Keep brand controls independent while the selected season tints semantic surfaces. */
+html.wa-theme-lgs1920.wa-light[data-season-theme] body,
+html.wa-theme-default.wa-light[data-season-theme] body {
+    --page-bg: color-mix(in oklab, var(--wa-color-surface-lowered) 76%, var(--site-season-tint) 24%);
+    --page-ink: var(--wa-color-text-normal);
+    --page-muted: var(--wa-color-text-quiet);
+    --lgs-accent-color: var(--wa-color-text-link);
+    --lgs-accent-strong-color: var(--wa-color-text-link);
+    --panel-bg: color-mix(in oklab, var(--wa-color-surface-raised) 90%, var(--site-season-tint) 10%);
+    --panel-stroke: color-mix(in oklab, var(--wa-color-surface-border) 78%, var(--site-season-tint) 22%);
+    --panel-stroke-hover: color-mix(in oklab, var(--wa-color-neutral-border-normal) 72%, var(--site-season-tint) 28%);
+    --surface-soft: color-mix(in oklab, var(--wa-color-surface-raised) 86%, var(--site-season-tint) 14%);
+    --surface-strong: color-mix(in oklab, var(--wa-color-surface-raised) 78%, var(--site-season-tint) 22%);
+    --header-bg: color-mix(in oklab, var(--wa-color-surface-raised) 86%, var(--site-season-tint) 14%);
+    --header-stroke: var(--wa-color-surface-border);
+    --header-ink: var(--wa-color-text-normal);
+    --hero-card-bg: color-mix(in oklab, var(--wa-color-surface-raised) 90%, var(--site-season-tint) 10%);
+    --shadow-soft: var(--wa-shadow-s);
+    --shadow-lift: var(--wa-shadow-m);
+    --shadow-card-lift: var(--wa-shadow-m);
+    background-color: var(--page-bg);
+    background-image: none;
+}
+
+html.wa-theme-lgs1920.wa-dark[data-season-theme] body,
+html.wa-theme-default.wa-dark[data-season-theme] body {
+    --page-bg: color-mix(in oklab, var(--wa-color-surface-lowered) 84%, var(--site-season-tint) 16%);
+    --page-ink: var(--wa-color-text-normal);
+    --page-muted: var(--wa-color-text-quiet);
+    --lgs-accent-color: var(--wa-color-text-link);
+    --lgs-accent-strong-color: var(--wa-color-text-link);
+    --panel-bg: color-mix(in oklab, var(--wa-color-surface-raised) 84%, var(--site-season-tint) 16%);
+    --panel-stroke: color-mix(in oklab, var(--wa-color-surface-border) 72%, var(--site-season-tint) 28%);
+    --panel-stroke-hover: color-mix(in oklab, var(--wa-color-neutral-border-normal) 68%, var(--site-season-tint) 32%);
+    --surface-soft: color-mix(in oklab, var(--wa-color-surface-raised) 84%, var(--site-season-tint) 16%);
+    --surface-strong: color-mix(in oklab, var(--wa-color-surface-raised) 74%, var(--site-season-tint) 26%);
+    --header-bg: color-mix(in oklab, var(--wa-color-surface-raised) 86%, var(--site-season-tint) 14%);
+    --header-stroke: var(--wa-color-surface-border);
+    --header-ink: var(--wa-color-text-normal);
+    --hero-card-bg: color-mix(in oklab, var(--wa-color-surface-raised) 84%, var(--site-season-tint) 16%);
+    --shadow-soft: var(--wa-shadow-s);
+    --shadow-lift: var(--wa-shadow-m);
+    --shadow-card-lift: var(--wa-shadow-m);
+    background-color: var(--page-bg);
+    background-image: none;
+}
+
+html {
+    --site-season-tint: var(--hero-route-glow-color);
+}
+
+html[data-season-theme='winter-dark'] {
+    --site-season-tint: var(--wa-color-blue-60);
+}
+
+body::before {
+    display: none;
+}
+
+html.wa-light wa-card,
+html.wa-dark wa-card {
+    --page-muted: var(--wa-color-text-quiet);
+}
+
+wa-page.site-layout::part(header) {
+    padding: 0;
+    border-block-end: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+    background: var(--header-bg);
+    box-shadow: var(--wa-shadow-s);
+}
+
+.topbar {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-inline: var(--site-inline-edge);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.topbar wa-button > wa-icon {
+    color: var(--header-ink);
+}
+
+wa-dropdown,
+wa-popup {
+    --site-popup-bg: var(--header-bg);
+}
+
+wa-dropdown::part(menu),
+.site-social-popup-panel {
+    border-color: var(--wa-color-surface-border);
+    background-color: var(--header-bg);
+    box-shadow: var(--wa-shadow-m);
+}
+
+wa-input,
+wa-select,
+wa-textarea,
+wa-checkbox,
+wa-radio,
+wa-switch,
+wa-range {
+    --wa-form-control-background-color: var(--wa-color-surface-raised);
+    --wa-form-control-border-color: var(--wa-color-neutral-border-normal);
+    --wa-color-focus: var(--wa-color-text-link);
 }
