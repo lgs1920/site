@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — Correct Site release heading assertion
+
+- Updated the changelog regression to check the rendered release heading.
+
 ## 2026-12-16 — Publish Site patch 1.1.3 notes
 
 - Added the Site patch release notes to the shared Studio changelog.

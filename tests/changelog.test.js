@@ -48,5 +48,5 @@ test('release navigation crosses changelog page boundaries', () => {
  */
 test('includes the latest Site patch release', () => {
     assert.equal(changelog.latest.version, '1.1.3')
-    assert.match(changelog.latest.title, /Seasonal Theme and Contrast Refinements/)
+    assert.match(changelog.latest.html, /Seasonal Theme and Contrast Refinements/)
 })
