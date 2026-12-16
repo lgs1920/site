@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — Align launch countdown test
+
+- Updated the bilingual countdown regression expectations to match the January 15, 2027 launch schedule.
+
 ## 2026-12-16 — Simplify GitHub site builds
 
 - Install only the dependencies used by the Site instead of Studio’s full application dependency set.
