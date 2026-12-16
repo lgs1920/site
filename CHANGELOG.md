@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16 — Simplify GitHub site builds
+
+- Install only the dependencies used by the Site instead of Studio’s full application dependency set.
+- Keep the pinned Studio checkout for shared source assets used by the build.
+
 ## 2026-12-15 — Refine theme settings and reschedule Studio launch
 
 - Combined brand color, seasonal theme, and light/dark mode controls in a responsive palette menu with branded popup surfaces.

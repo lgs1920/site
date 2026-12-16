@@ -54,29 +54,22 @@ jobs:
       - name: Configure private package registries
         env:
           FONTAWESOME_NPM_TOKEN: ${{ secrets.FONTAWESOME_NPM_TOKEN }}
-          WEBAWESOME_NPM_TOKEN: ${{ secrets.WEBAWESOME_NPM_TOKEN }}
         run: |
           node <<'NODE'
           const {writeFileSync} = require('node:fs')
           const {env} = process
 
-          if (!env.FONTAWESOME_NPM_TOKEN || !env.WEBAWESOME_NPM_TOKEN) {
+          if (!env.FONTAWESOME_NPM_TOKEN) {
               console.error('Missing private package registry secrets')
               process.exit(1)
           }
 
           const quote = value => JSON.stringify(value)
           const config = `[install.scopes]\n` +
-              `"@fortawesome" = { token = ${quote(env.FONTAWESOME_NPM_TOKEN)}, url = "https://npm.fontawesome.com/" }\n` +
-              `"@awesome.me" = { token = ${quote(env.FONTAWESOME_NPM_TOKEN)}, url = "https://npm.fontawesome.com/" }\n` +
-              `"@web.awesome.me" = { token = ${quote(env.WEBAWESOME_NPM_TOKEN)}, url = "https://npm.cloudsmith.io/fortawesome/webawesome-pro/" }\n`
+              `"@awesome.me" = { token = ${quote(env.FONTAWESOME_NPM_TOKEN)}, url = "https://npm.fontawesome.com/" }\n`
 
           writeFileSync(`${env.RUNNER_TEMP}/bunfig.toml`, config)
           NODE
-
-      - name: Install Studio dependencies
-        working-directory: studio
-        run: bun install --config="$RUNNER_TEMP/bunfig.toml" --frozen-lockfile
 
       - name: Install Site dependencies
         working-directory: site
@@ -126,29 +119,22 @@ jobs:
       - name: Configure private package registries
         env:
           FONTAWESOME_NPM_TOKEN: ${{ secrets.FONTAWESOME_NPM_TOKEN }}
-          WEBAWESOME_NPM_TOKEN: ${{ secrets.WEBAWESOME_NPM_TOKEN }}
         run: |
           node <<'NODE'
           const {writeFileSync} = require('node:fs')
           const {env} = process
 
-          if (!env.FONTAWESOME_NPM_TOKEN || !env.WEBAWESOME_NPM_TOKEN) {
+          if (!env.FONTAWESOME_NPM_TOKEN) {
               console.error('Missing private package registry secrets')
               process.exit(1)
           }
 
           const quote = value => JSON.stringify(value)
           const config = `[install.scopes]\n` +
-              `"@fortawesome" = { token = ${quote(env.FONTAWESOME_NPM_TOKEN)}, url = "https://npm.fontawesome.com/" }\n` +
-              `"@awesome.me" = { token = ${quote(env.FONTAWESOME_NPM_TOKEN)}, url = "https://npm.fontawesome.com/" }\n` +
-              `"@web.awesome.me" = { token = ${quote(env.WEBAWESOME_NPM_TOKEN)}, url = "https://npm.cloudsmith.io/fortawesome/webawesome-pro/" }\n`
+              `"@awesome.me" = { token = ${quote(env.FONTAWESOME_NPM_TOKEN)}, url = "https://npm.fontawesome.com/" }\n`
 
           writeFileSync(`${env.RUNNER_TEMP}/bunfig.toml`, config)
           NODE
-
-      - name: Install Studio dependencies
-        working-directory: studio
-        run: bun install --config="$RUNNER_TEMP/bunfig.toml" --frozen-lockfile
 
       - name: Install Site dependencies
         working-directory: site

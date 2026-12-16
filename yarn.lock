@@ -167,31 +167,6 @@
   resolved "https://registry.yarnpkg.com/@floating-ui/utils/-/utils-0.2.12.tgz#afefe785949f16ac4cdd1e695935a321572dd56a"
   integrity sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==
 
-"@fortawesome/fontawesome-common-types@7.3.1":
-  version "7.3.1"
-  resolved "https://registry.yarnpkg.com/@fortawesome/fontawesome-common-types/-/fontawesome-common-types-7.3.1.tgz#913fe0c0aed1184390efeec2546d78f9c4c8dc4a"
-  integrity sha512-k0C0sdHmZtAo6dRDtd1Z/qcpyHbL0CKsjV8seMY/21xGhY5Wsv0XRmiI/xEEH4y2c9b1+jvgNs/3EqhV27yUEA==
-
-"@fortawesome/fontawesome-svg-core@file:../studio/node_modules/@fortawesome/fontawesome-svg-core":
-  version "7.3.1"
-  dependencies:
-    "@fortawesome/fontawesome-common-types" "7.3.1"
-
-"@fortawesome/free-brands-svg-icons@file:../studio/node_modules/@fortawesome/free-brands-svg-icons":
-  version "7.3.1"
-  dependencies:
-    "@fortawesome/fontawesome-common-types" "7.3.1"
-
-"@fortawesome/pro-regular-svg-icons@file:../studio/node_modules/@fortawesome/pro-regular-svg-icons":
-  version "7.3.1"
-  dependencies:
-    "@fortawesome/fontawesome-common-types" "7.3.1"
-
-"@fortawesome/pro-solid-svg-icons@file:../studio/node_modules/@fortawesome/pro-solid-svg-icons":
-  version "7.3.1"
-  dependencies:
-    "@fortawesome/fontawesome-common-types" "7.3.1"
-
 "@konnorr/qr-creator@^1.0.1":
   version "1.1.0"
   resolved "https://registry.yarnpkg.com/@konnorr/qr-creator/-/qr-creator-1.1.0.tgz#81989787e31ffd670eb4ca3d585ba281f23c6ff7"
