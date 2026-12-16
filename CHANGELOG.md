@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16 — Publish Site patch 1.1.3 notes
+
+- Added the Site patch release notes to the shared Studio changelog.
+- Updated the Site to render the release entry from its pinned source.
+
 ## 2026-12-16 — Align launch countdown test
 
 - Updated the bilingual countdown regression expectations to match the January 15, 2027 launch schedule.

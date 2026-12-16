@@ -48,6 +48,10 @@ jobs:
           path: studio
           ref: e6cb129432d15d8ecc48c17314c48804f9933a44
 
+      - name: Fetch pinned Studio release changelog
+        working-directory: studio
+        run: git fetch --no-tags --depth=1 origin 460c3a840d67cc670133c2a1ebfb73cd7e549293
+
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
 
@@ -112,6 +116,10 @@ jobs:
           repository: lgs1920/studio
           path: studio
           ref: e6cb129432d15d8ecc48c17314c48804f9933a44
+
+      - name: Fetch pinned Studio release changelog
+        working-directory: studio
+        run: git fetch --no-tags --depth=1 origin 460c3a840d67cc670133c2a1ebfb73cd7e549293
 
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2

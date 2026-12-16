@@ -42,3 +42,11 @@ test('release navigation crosses changelog page boundaries', () => {
     assert.match(changelog.entries[CHANGELOG_PAGE_SIZE - 1].older.url, /^\/changelog\/page\/2#/)
     assert.match(changelog.entries[CHANGELOG_PAGE_SIZE].newer.url, /^\/changelog#/)
 })
+
+/**
+ * Confirms that the pinned Studio source exposes the current Site patch release.
+ */
+test('includes the latest Site patch release', () => {
+    assert.equal(changelog.latest.version, '1.1.3')
+    assert.match(changelog.latest.title, /Seasonal Theme and Contrast Refinements/)
+})

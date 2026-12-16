@@ -5,7 +5,7 @@ import MarkdownIt from 'markdown-it'
 import i18n from '../_data/i18n.js'
 
 const studioRoot = path.resolve(process.cwd(), '..', 'studio')
-const studioChangelogRef = 'e6cb129432d15d8ecc48c17314c48804f9933a44'
+const studioChangelogRef = '460c3a840d67cc670133c2a1ebfb73cd7e549293'
 const studioRepoBaseUrl = `https://github.com/lgs1920/studio/blob/${studioChangelogRef}/public/assets/changelog`
 const studioRepoTreeUrl = `https://github.com/lgs1920/studio/tree/${studioChangelogRef}/public/assets/changelog`
 export const CHANGELOG_PAGE_SIZE = 10
